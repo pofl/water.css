@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en-US">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Water.css details textarea demo</title>
+        <link id="water-stylesheet" rel="stylesheet" href="../dist/water.min.css">
+    </head>
+    <body>
+        <main>
+            <h1>Textarea width inside details</h1>
+            <fieldset id="source-selector">
+                <legend>Water.css stylesheet</legend>
+                <input type="radio" name="source" id="source-dist" data-href="../dist/water.min.css" checked>
+                <label for="source-dist">Local dist</label>
+                <input type="radio" name="source" id="source-cdn" data-href="https://cdn.jsdelivr.net/npm/@hhiruko/water.css@4.0.2/dist/water.min.css">
+                <label for="source-cdn">Water.css 4.0.2 (CDN)</label>
+            </fieldset>
+            <p id="stylesheet-error" role="status"></p>
+            <p>Water.css 4.0.2 makes <code>&lt;details&gt;</code> a column flex container with
+                <code>align-items: flex-start</code>. In Chromium, the disclosure content is
+                grouped in an internal flex item that sizes itself to its contents rather than
+                stretching across the disclosure. A textarea without <code>cols</code> is
+                <code>width: 100%</code>, but that percentage is of the narrower content area,
+                not the whole disclosure. Results can differ between browsers.</p>
+            <p>Switch stylesheets to compare the examples. With the flex layout, a long
+                paragraph can make the content area wider.</p>
+
+            <textarea rows="7" readonly>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</textarea>
+
+            <details open>
+                <summary>Textarea</summary>
+                <textarea rows="7" readonly>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</textarea>
+            </details>
+
+
+            <details open>
+                <summary>Long paragraph</summary>
+                <p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</p>
+                <textarea rows="7" readonly>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet.</textarea>
+            </details>
+
+
+            <h2>Other content</h2>
+            <p>A fieldset and a nested disclosure can shrink to the width of their contents.</p>
+            <details open>
+                <summary>Fieldset</summary>
+                <fieldset>
+                    <legend>Profile</legend>
+                    <label>Name <input type="text" value="Alex"></label>
+                </fieldset>
+            </details>
+
+
+            <details open>
+                <summary>Nested disclosure</summary>
+                <details open>
+                    <summary>Inner disclosure</summary>
+                    <p>Short content.</p>
+                </details>
+            </details>
+
+
+            <p>Even an explicitly full-width progress bar can collapse to zero width in
+                Chromium when it is the only disclosure content.</p>
+            <details open>
+                <summary>Progress bar</summary>
+                <progress value="70" max="100" style="width: 100%;" aria-label="Example progress">70%</progress>
+            </details>
+
+
+            <p>A long code line can make the content wider than the disclosure. Its right side
+                can then be clipped by the disclosure's <code>overflow: hidden</code>, instead
+                of fitting the code's scrollable area.</p>
+            <details open>
+                <summary>Long code line</summary>
+                <pre><code>npm install example-package --save-dev --no-audit --no-fund --ignore-scripts --prefer-offline --verbose --include=optional --strict-peer-deps</code></pre>
+            </details>
+
+        </main>
+        <script>
+            const waterStylesheet = document.querySelector('#water-stylesheet');
+            const stylesheetError = document.querySelector('#stylesheet-error');
+
+            waterStylesheet.addEventListener('load', () => {
+                stylesheetError.textContent = '';
+            });
+            waterStylesheet.addEventListener('error', () => {
+                stylesheetError.textContent = 'Could not load the selected stylesheet.';
+            });
+            document.querySelector('#source-selector').addEventListener('change', (event) => {
+                stylesheetError.textContent = '';
+                waterStylesheet.href = event.target.dataset.href;
+            });
+        </script>
+    </body>
+</html>
