@@ -5,18 +5,38 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Water.css details textarea demo</title>
         <link id="water-stylesheet" rel="stylesheet" href="../dist/water.min.css">
+        <style>
+            html {
+                --sticky-scroll-padding: 8rem;
+                scroll-padding-top: var(--sticky-scroll-padding);
+            }
+            #source-controls {
+                position: sticky;
+                top: 0;
+                z-index: 1;
+                background: var(--background-body, white);
+            }
+            #stylesheet-error:empty {
+                display: none;
+            }
+            #source-selector input {
+                scroll-margin-top: calc(-1 * var(--sticky-scroll-padding));
+            }
+        </style>
     </head>
     <body>
         <main>
             <h1>Textarea width inside details</h1>
-            <fieldset id="source-selector">
-                <legend>Water.css stylesheet</legend>
-                <input type="radio" name="source" id="source-dist" data-href="../dist/water.min.css" checked>
-                <label for="source-dist">Local dist</label>
-                <input type="radio" name="source" id="source-cdn" data-href="https://cdn.jsdelivr.net/npm/@hhiruko/water.css@4.0.2/dist/water.min.css">
-                <label for="source-cdn">Water.css 4.0.2 (CDN)</label>
-            </fieldset>
-            <p id="stylesheet-error" role="status"></p>
+            <div id="source-controls">
+                <fieldset id="source-selector">
+                    <legend>Water.css stylesheet</legend>
+                    <input type="radio" name="source" id="source-dist" data-href="../dist/water.min.css" checked>
+                    <label for="source-dist">Local dist</label>
+                    <input type="radio" name="source" id="source-cdn" data-href="https://cdn.jsdelivr.net/npm/@hhiruko/water.css@4.0.2/dist/water.min.css">
+                    <label for="source-cdn">Water.css 4.0.2 (CDN)</label>
+                </fieldset>
+                <p id="stylesheet-error" role="status"></p>
+            </div>
             <p>Water.css 4.0.2 makes <code>&lt;details&gt;</code> a column flex container with
                 <code>align-items: flex-start</code>. In Chromium, the disclosure content is
                 grouped in an internal flex item that sizes itself to its contents rather than
