@@ -97,6 +97,44 @@
                 <pre><code>npm install example-package --save-dev --no-audit --no-fund --ignore-scripts --prefer-offline --verbose --include=optional --strict-peer-deps</code></pre>
             </details>
 
+            <p>In Chromium, a horizontal rule by itself can have zero width with the 4.0.2
+                flex layout. The rule should be visible under the summary.</p>
+            <details open>
+                <summary>Horizontal rule</summary>
+                <hr>
+            </details>
+
+            <p>A fixed-width block with automatic margins is centered within the disclosure
+                with the local block layout. In 4.0.2, its content area can shrink to the
+                block's width, leaving it at the left.</p>
+            <details open>
+                <summary>Centered block</summary>
+                <div style="width: 180px; max-width: 100%; margin: 0 auto; padding: 10px; box-sizing: border-box; background: var(--background);">Centered content</div>
+            </details>
+
+            <p>The short summary itself also changes width. Try clicking the empty space on
+                the right side of the header: in Chromium it toggles the local version, while
+                the 4.0.2 summary occupies only the space around its text.</p>
+            <details open>
+                <summary>Short summary</summary>
+                <p>Content</p>
+            </details>
+
+            <h2>Clipping and compatibility</h2>
+            <p>With the local block layout, this input's <code>width: 100%</code> fills the
+                content area before its padding is added. Its right edge extends beyond the
+                disclosure and is clipped. In 4.0.2 it can instead be narrow.</p>
+            <details open>
+                <summary>Full-width input</summary>
+                <input type="text" style="width: 100%;" value="A full-width input" aria-label="Full-width input">
+            </details>
+
+            <p>A very wide input can be clipped by <code>overflow: hidden</code> in both
+                versions. This is separate from the full-width input above.</p>
+            <details open>
+                <summary>Input wider than the disclosure</summary>
+                <input type="text" size="100" value="This input has size 100" aria-label="Oversized input">
+            </details>
         </main>
         <script>
             const waterStylesheet = document.querySelector('#water-stylesheet');
