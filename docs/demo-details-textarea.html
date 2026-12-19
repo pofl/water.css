@@ -4,7 +4,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Water.css details textarea demo</title>
-        <link id="water-stylesheet" rel="stylesheet" href="../dist/water.min.css">
+        <link id="water-stylesheet" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@hhiruko/water.css@4.0.2/dist/water.min.css">
         <style>
             html {
                 --sticky-scroll-padding: 8rem;
@@ -30,10 +30,11 @@
             <div id="source-controls">
                 <fieldset id="source-selector">
                     <legend>Water.css stylesheet</legend>
-                    <input type="radio" name="source" id="source-dist" data-href="../dist/water.min.css" checked>
-                    <label for="source-dist">Local dist</label>
+                    <input type="radio" name="source" id="source-dist" data-href="https://raw.githack.com/pofl/water.css/details-display-block/dist/water.min.css" checked>
+                    <label for="source-dist"><code>https://raw.githack.com/pofl/water.css/details-display-block/dist/water.min.css</code></label>
+                    <br>
                     <input type="radio" name="source" id="source-cdn" data-href="https://cdn.jsdelivr.net/npm/@hhiruko/water.css@4.0.2/dist/water.min.css">
-                    <label for="source-cdn">Water.css 4.0.2 (CDN)</label>
+                    <label for="source-cdn"><code>https://cdn.jsdelivr.net/npm/@hhiruko/water.css@4.0.2/dist/water.min.css</code></label>
                 </fieldset>
                 <p id="stylesheet-error" role="status"></p>
             </div>
